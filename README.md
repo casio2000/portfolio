@@ -1,4 +1,4 @@
-# Embedded Systems & Hardware Design Engineer
+# Embedded Systems Engineer
 
 Designing end-to-end embedded hardware and bare-metal firmware—taking products from **3D CAD and schematic capture** through **PCB layout, low-level C/Assembly firmware, and industrial commissioning**.
 
