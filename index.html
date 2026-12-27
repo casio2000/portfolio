@@ -1,0 +1,220 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Embedded Systems Engineer | Hardware & Firmware Portfolio</title>
+  <style>
+    :root { --bg: #0d1117; --surface: #161b22; --border: #30363d; --text: #e6edf3; --muted: #8b949e; --accent: #58a6ff; --tag-bg: #1f2937; }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, monospace, sans-serif; background: var(--bg); color: var(--text); line-height: 1.6; padding: 2rem 1rem; }
+    .container { max-width: 980px; margin: 0 auto; }
+    header { border-bottom: 1px solid var(--border); padding-bottom: 2rem; margin-bottom: 2.5rem; }
+    h1 { font-size: 2rem; margin-bottom: 0.4rem; }
+    .subtitle { color: var(--accent); font-weight: 600; margin-bottom: 1rem; }
+    .bio { color: var(--muted); max-width: 740px; margin-bottom: 1.25rem; }
+    .skills { display: flex; flex-wrap: wrap; gap: 0.5rem; }
+    .tag { background: var(--tag-bg); border: 1px solid var(--border); color: var(--text); font-size: 0.8rem; padding: 0.25rem 0.65rem; border-radius: 4px; }
+    .project { background: var(--surface); border: 1px solid var(--border); border-radius: 8px; padding: 1.75rem; margin-bottom: 2rem; }
+    .project-header { display: flex; justify-content: space-between; align-items: baseline; flex-wrap: wrap; gap: 0.5rem; margin-bottom: 0.75rem; }
+    .project h2 { font-size: 1.35rem; color: var(--accent); }
+    .project-meta { font-size: 0.85rem; color: var(--muted); }
+    .project p { margin-bottom: 1rem; color: #c9d1d9; }
+    .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 1rem; margin: 1rem 0 1.25rem 0; }
+    .box { background: var(--bg); border: 1px solid var(--border); border-radius: 6px; padding: 1rem; }
+    .box h3 { font-size: 0.85rem; color: var(--accent); margin-bottom: 0.5rem; text-transform: uppercase; letter-spacing: 0.04em; }
+    .box ul { padding-left: 1.1rem; font-size: 0.9rem; color: #c9d1d9; }
+    .box li { margin-bottom: 0.35rem; }
+    .gallery { display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 0.85rem; margin-top: 0.5rem; }
+    figure { background: var(--bg); border: 1px solid var(--border); border-radius: 6px; overflow: hidden; display: flex; flex-direction: column; }
+    figure img { width: 100%; height: 165px; object-fit: cover; display: block; cursor: zoom-in; transition: opacity 0.2s ease; }
+    figure img:hover { opacity: 0.85; }
+    figcaption { padding: 0.5rem 0.65rem; font-size: 0.78rem; color: var(--muted); border-top: 1px solid var(--border); }
+    #lightbox { display: none; position: fixed; inset: 0; background: rgba(0,0,0,0.9); z-index: 999; justify-content: center; align-items: center; padding: 1.5rem; cursor: zoom-out; }
+    #lightbox img { max-width: 95%; max-height: 92vh; border-radius: 6px; border: 1px solid var(--border); }
+    footer { text-align: center; color: var(--muted); font-size: 0.85rem; margin-top: 3rem; padding-top: 1.5rem; border-top: 1px solid var(--border); }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header>
+      <h1>Montien Suvandee</h1>
+      <div class="subtitle">Embedded Systems &amp; Hardware Design Engineer</div>
+      <p class="bio">End-to-end embedded systems engineer specializing in industrial automation, medical instrumentation, mixed-signal PCB design, and bare-metal firmware. Experienced taking products from 3D CAD and schematics to panel wiring and field commissioning.</p>
+      <div class="skills">
+        <span class="tag">PIC16 / PIC18 / PIC24 (16-bit)</span>
+        <span class="tag">Bare-Metal C &amp; Assembly ISRs</span>
+        <span class="tag">Modbus ASCII / RTU (RS485)</span>
+        <span class="tag">USB CDC</span>
+        <span class="tag">1-Wire / I2C / SPI</span>
+        <span class="tag">Schematic &amp; PCB Layout</span>
+        <span class="tag">SMPS &amp; Galvanic Isolation</span>
+        <span class="tag">4–20mA Analog Front-Ends</span>
+      </div>
+    </header>
+
+    <article class="project">
+      <div class="project-header">
+        <h2>01. Multi-Axis CNC Cutting &amp; Slitting Machine Controller</h2>
+        <span class="project-meta">Dual-MCU (PIC18F458 + PIC16F88P) • 3-Board Distributed System</span>
+      </div>
+      <p>Complete industrial CNC machine control system designed from 3D CAD concept to factory commissioning. Automates multi-blade gang slitting with closed-loop feed positioning, pneumatic clamping, coolant control, and an IP-rated operator pendant.</p>
+      <div class="grid">
+        <div class="box">
+          <h3>Hardware &amp; Power</h3>
+          <ul>
+            <li><strong>MPU-CNC:</strong> Dual-MCU core, MAX7219 6-digit display, RTC, DS18B20, RS485.</li>
+            <li><strong>REM-CNC:</strong> 74LS14 Schmitt-triggered DB15 bus, 2 stepper axes, 8 opto-inputs, 8 power relays.</li>
+            <li><strong>KB-CNC:</strong> 5x5 illuminated tactile matrix (25 keys + 25 LEDs).</li>
+          </ul>
+        </div>
+        <div class="box">
+          <h3>Commissioning &amp; Safety</h3>
+          <ul>
+            <li>Full electrical cabinet integration with breakers, Schneider contactors, and braided harnesses.</li>
+            <li>Hardware Emergency Stop, pneumatic clamp interlocks, and optical limit isolation.</li>
+          </ul>
+        </div>
+      </div>
+      <div class="gallery">
+        <figure><img src="images/cnc-cad-assembly.png" alt="3D CAD Mechanical Render" /><figcaption>3D CAD Mechanical Assembly</figcaption></figure>
+        <figure><img src="images/cnc-machine-console.png" alt="Assembled CNC Machine and Pendant" /><figcaption>Commissioned Machine &amp; Pendant</figcaption></figure>
+        <figure><img src="images/cnc-control-cabinet.png" alt="Wired Electrical Control Cabinet" /><figcaption>Industrial Control Cabinet Wiring</figcaption></figure>
+        <figure><img src="images/cnc-pcb-layouts.png" alt="2-Layer PCB Layouts" /><figcaption>MPU, REM &amp; KB 2-Layer PCBs</figcaption></figure>
+	<figure><img src="images/cnc-machine-console-asm.png" alt="Assembly and Testing" /><figcaption>Console Assembly &amp; Testing</figcaption></figure>
+	<figure><img src="images/cnc-control-cabinet-asm.png" alt="Control Assembly and Testing" /><figcaption>Control Assembly &amp; Testing</figcaption></figure>
+      </div>
+    </article>
+
+    <article class="project">
+      <div class="project-header">
+        <h2>02. USB Modbus Kiosk &amp; Vending Machine Controller</h2>
+        <span class="project-meta">PIC18F4550 (48 MHz USB CDC) • Custom Modbus ASCII Stack</span>
+      </div>
+      <p>Commercial peripheral controller enumerating as a native USB Virtual COM Port to manage coin/bill payment validators, 1-Wire temperature sensors, cabinet reed switches, and an AC load relay.</p>
+      <div class="grid">
+        <div class="box">
+          <h3>Firmware &amp; Protocol</h3>
+          <ul>
+            <li>Custom Modbus ASCII parser (10 function codes, 12 16-bit registers, LRC validation, exception codes).</li>
+            <li>High-priority ISR handling USB polling, Timer0 coin serial framing, and 16-step LCD PWM.</li>
+          </ul>
+        </div>
+        <div class="box">
+          <h3>Hardware &amp; Protection</h3>
+          <ul>
+            <li>4x 52kHz buck converters (LM2576HVT) with continuous ADC rail monitoring &amp; auto-shutdown.</li>
+            <li>7x H11L1M high-speed optocouplers, 3x DS18B20 sensors, and LP2OC-V1 inline logic adapter PCB.</li>
+          </ul>
+        </div>
+      </div>
+      <div class="gallery">
+        <figure><img src="images/vender-board-assembled.png" alt="Populated Mainboard" /><figcaption>Populated Mainboard Assembly</figcaption></figure>
+        <figure><img src="images/vender-lp2oc-adapter.png" alt="LP2OC-V1 Adapter" /><figcaption>LP2OC-V1 Inline Logic Adapter</figcaption></figure>
+        <figure><img src="images/vender-pcb-schematic.png" alt="PCB and Schematic" /><figcaption>2-Layer PCB &amp; Power Schematic</figcaption></figure>
+      </div>
+    </article>
+    <article class="project">
+      <div class="project-header">
+        <h2>03. Dual-Board Medical CPR &amp; Resuscitation Assistance Unit</h2>
+        <span class="project-meta">PIC18F2550 • BU9450 MP3 Decoder • Modular HMI Board</span>
+      </div>
+      <p>Portable battery-powered medical emergency assistant providing chest-compression pacing (80–180 BPM), dual independent event timers, real-time voice synthesis, and isolated relay outputs.</p>
+      <div class="grid">
+        <div class="box">
+          <h3>Firmware &amp; Audio Engine</h3>
+          <ul>
+            <li>Context-saving assembly ISR (INT_HP) with 24-bit division for jitter-free BPM pacing.</li>
+            <li>Priority audio FIFO queues pausing/resuming 42-byte MP3 decoder frames over I2C.</li>
+          </ul>
+        </div>
+        <div class="box">
+          <h3>Hardware &amp; Ergonomics</h3>
+          <ul>
+            <li>Custom L-shaped front-panel HMI PCB driving 16 multiplexed 7-segment digits (2x MAX7219).</li>
+            <li>11.1V Li-ion power management with ADC low-battery detection and 1.2mA standby mode.</li>
+          </ul>
+        </div>
+      </div>
+      <div class="gallery">
+        <figure><img src="images/cpr-device-diagram.png" alt="Assembled Device Diagram" /><figcaption>Device Enclosure &amp; Port Layout</figcaption></figure>
+        <figure><img src="images/cpr-pcb-dual-board.png" alt="Main and HMI PCBs" /><figcaption>Main &amp; L-Shaped HMI PCBs</figcaption></figure>
+        <figure><img src="images/cpr-audio-schematic.png" alt="Audio and MCU Schematic" /><figcaption>Mixed-Signal Audio &amp; MCU Schematic</figcaption></figure>
+      </div>
+    </article>
+
+    <article class="project">
+      <div class="project-header">
+        <h2>04. 10-Channel Opto-Isolated Industrial Data Logger</h2>
+        <span class="project-meta">PIC24EP256GP202 (16-bit MCU) • SD Card &amp; RTC</span>
+      </div>
+      <p>Standalone industrial event recorder capturing 10 galvanically isolated digital inputs with real-time timestamps, logging to an SD card with password-protected on-device playback.</p>
+      <div class="grid">
+        <div class="box">
+          <h3>Hardware Architecture</h3>
+          <ul>
+            <li>10x LTV-817B optocouplers isolating field inputs from 3.3V core logic.</li>
+            <li>Cascaded 74HC165N / 74HC595N shift registers minimizing GPIO footprint.</li>
+          </ul>
+        </div>
+        <div class="box">
+          <h3>Storage &amp; Reliability</h3>
+          <ul>
+            <li>SPI SD card interface with hardware write-protect (/WP) and card-detect (/CD) fault handling.</li>
+            <li>DS1302 battery-backed RTC and dual LM2576 switching regulators (+5V / +3.3V).</li>
+          </ul>
+        </div>
+      </div>
+      <div class="gallery">
+        <figure><img src="images/logger-pcb-layout.png" alt="Data Logger 2-Layer PCB" /><figcaption>2-Layer PCB Layout Render</figcaption></figure>
+        <figure><img src="images/logger-schematic.png" alt="Isolation and SMPS Schematic" /><figcaption>Isolation &amp; Dual SMPS Schematic</figcaption></figure>
+      </div>
+    </article>
+
+    <article class="project">
+      <div class="project-header">
+        <h2>05. Industrial 4–20mA Current Loop Panel Meter &amp; Modbus Transmitter</h2>
+        <span class="project-meta">PIC16F883P • 16-bit Sigma-Delta ADC • RS485 Modbus</span>
+      </div>
+      <p>Panel-mount process indicator measuring 4–20mA sensor loops, scaling to engineering units (-99.9 to 999.9), driving an alarm relay with hysteresis, and transmitting telemetry via RS485.</p>
+      <div class="grid">
+        <div class="box">
+          <h3>Analog &amp; Communications</h3>
+          <ul>
+            <li>16-bit MCP3425 I2C ADC with precision 200&Omega; parallel shunt bank and Zener clamping.</li>
+            <li>Open-loop fault detection (-U.C.-), 2-point field calibration, and MAX481CPA RS485 bus.</li>
+          </ul>
+        </div>
+        <div class="box">
+          <h3>DFM &amp; Isolation</h3>
+          <ul>
+            <li>Cost-optimized single-layer break-away panelized PCB separating display and mainboards.</li>
+            <li>Onboard 220VAC step-down isolation transformer, mains fuse, and opto-isolated 1A relay.</li>
+          </ul>
+        </div>
+      </div>
+      <div class="gallery">
+	<figure><img src="images/loop-meter-device.png" alt="Device" /><figcaption>Device</figcaption></figure>
+        <figure><img src="images/loop-meter-pcb.png" alt="Break-Away Panelized PCB" /><figcaption>Single-Layer Break-Away PCB</figcaption></figure>
+        <figure><img src="images/loop-meter-schematic.png" alt="4-20mA Front-End Schematic" /><figcaption>4–20mA Front-End &amp; RS485 Schematic</figcaption></figure>
+      </div>
+    </article>
+
+    <footer>
+      Montien Suvandee • casio2000@hotmail.com • https://github.com/casio2000/portfolio • https://www.linkedin.com/in/montien-suvandee
+    </footer>
+  </div>
+
+  <div id="lightbox" onclick="this.style.display='none'">
+    <img id="lightbox-img" src="" alt="Full-size preview" />
+  </div>
+  <script>
+    document.querySelectorAll('.gallery img').forEach(img => {
+      img.addEventListener('click', () => {
+        document.getElementById('lightbox-img').src = img.src;
+        document.getElementById('lightbox').style.display = 'flex';
+      });
+    });
+  </script>
+</body>
+</html>
