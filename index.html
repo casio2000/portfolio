@@ -235,6 +235,38 @@
       </div>
     </article>
 
+	<article class="project">
+      <div class="project-header">
+        <h2>07. Dual-Bus Digital Load Cell Bridge &amp; Offset Emulator</h2>
+        <span class="project-meta">ESP32-C3 • Dual RS485 Buses (UART0 / UART1) • I2C HMI</span>
+      </div>
+      <p>A tool used for inline industrial weighing, bridging up to 8 Digital Load Cells (DLCs) and a Master Weighing Indicator (FT-11D). DLC reverse engineering to emulate the behavior of the original device, continuously polls physical load cells, injects dynamic equal-distribution weight offsets across active channels, and emulates virtual serial numbers in real time including loadcell internal counter diagnostics.</p>
+      <div class="grid">
+        <div class="box">
+          <h3>Hardware &amp; Bus Isolation</h3>
+          <ul>
+            <li>Dual XY-485 transceivers separating the Master Indicator bus (UART0) from the 8-channel DLC field bus (UART1).</li>
+            <li>Dual PCF8574T I2C expanders driving a 16x2 LCD (0x27) with BD139 backlight control and a 4x4 matrix keypad (0x20).</li>
+            <li>Onboard LM7805 5V regulator with reverse-polarity protection powering logic and field peripherals.</li>
+          </ul>
+        </div>
+        <div class="box">
+          <h3>Firmware &amp; Field Commissioning</h3>
+          <ul>
+            <li>9600-baud (7E1) polling engine with auto-addressing (Slots A–H), boot grace period, and virtual serial emulation (0x4F3D8C–0x4F3D93).</li>
+            <li>10-slot hotkey dynamic offset engine (KMV) with non-volatile flash (NVS) persistence across power cycles.</li>
+            <li>On-device commissioning menus (#A–#C) for 9-digit serial entry, live per-cell telemetry (Live: Y/N), and factory reset.</li>
+          </ul>
+        </div>
+      </div>
+      <div class="gallery">
+        <figure><img src="images/dlc-bridge-device.png" alt="Assembled DLC Bridge" /><figcaption>Assembled DLC Bridge</figcaption></figure>
+        <figure><img src="images/dlc-bridge-pcb.png" alt="ESP32-C3 Dual-RS485 PCB Layout" /><figcaption>ESP32-C3 Dual-RS485 PCB Layout</figcaption></figure>
+        <figure><img src="images/dlc-bridge-schematic.png" alt="Dual-Bus RS485 and I2C HMI Schematic" /><figcaption>Dual-Bus RS485 &amp; I2C HMI Schematic</figcaption></figure>
+        <figure><img src="images/dlc-bridge-wiring.png" alt="RS485 Bus Testing" /><figcaption>RS485 Bus Testing</figcaption></figure>
+      </div>
+    </article>
+
 	<footer>
       Montien Suvandee • casio2000@hotmail.com • https://casio2000.github.io/portfolio/ • https://www.linkedin.com/in/montien-suvandee
     </footer>
